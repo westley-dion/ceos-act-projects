@@ -88,9 +88,8 @@ RUN pip install --upgrade pip
 ENV PATH="/home/avd/.local/bin:${PATH}"
 
 RUN --mount=type=bind,source=/,target=/app/ pip install -r /app/requirements.txt
-RUN --mount=type=bind,source=/,target=/app/ pip install --no-index --find-links=/app/wheelhouse actrac
 RUN --mount=type=bind,source=/,target=/app/ ansible-galaxy install -g -f -r /app/requirements.yml
 
-RUN pip install git+https://github.com/wdion-arista/ce_act_cli.git@main
+# ce_act_cli (ACT API CLI) is not installed: it depends on Arista-internal libraries.
 
 RUN activate-global-python-argcomplete

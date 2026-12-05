@@ -1,19 +1,19 @@
 ---
 roles:
   - name: act-topgen
-    src: https://github.com/wdion-arista/act_topgen.git
+    src: https://github.com/westley-dion/act_topgen.git
     scm: git
     version: v1.1.1
   - name: act-connections
-    src: https://github.com/wdion-arista/act_connections.git
+    src: https://github.com/westley-dion/act_connections.git
     scm: git
     version: v1.0.3
   - name: agni-certificates
-    src: https://github.com/wdion-arista/agni_certificates.git
+    src: https://github.com/westley-dion/agni_certificates.git
     scm: git
     version: v1.0.1
   - name: tls-certificates
-    src: https://github.com/wdion-arista/tls_certificates.git
+    src: https://github.com/westley-dion/tls_certificates.git
     scm: git
     version: v1.0.0
 collections:

@@ -8,7 +8,7 @@ This project wraps the [aristanetworks/aclabs](https://github.com/aristanetworks
 Shared AVD Ansible commands, playbooks, group variables, and scripts used across all lab deployments. Mounted into the container at runtime.
 
 ### `containers/base/`
-Docker build configuration for the base container image. Contains a copied (not symlinked) Dockerfile, requirements files, and wheelhouse that build on top of `ghcr.io/wdion-arista/aclabs/lab-base`. The `.devcontainer/` configs will eventually reference this location. `docker-compose.yml` here mounts `common/` and `labs/` into `/workspace/` at runtime.
+Docker build configuration for the base container image. Contains a copied (not symlinked) Dockerfile and requirements files that build on top of `ghcr.io/wdion-arista/aclabs/lab-base`. The `.devcontainer/` configs will eventually reference this location. `docker-compose.yml` here mounts `common/` and `labs/` into `/workspace/` at runtime.
 
 ### `labs/`
 Customer deployment repos — each lab is a nested git repo containing its own Ansible `group_vars/` and `inventory/` files. This directory is gitignored; each lab is an independent git repo and is never tracked by this parent repo.

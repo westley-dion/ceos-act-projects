@@ -20,7 +20,7 @@ The **[MandE demo lab](labs/MandE/)** is included as a submodule and serves as t
 ### 1. Clone the repo and initialize the MandE demo lab
 
 ```bash
-git clone https://github.com/wdion-arista/ceos-act-projects.git
+git clone https://github.com/westley-dion/ceos-act-projects.git
 cd ceos-act-projects
 git submodule update --init labs/MandE
 ```
@@ -187,7 +187,7 @@ This setup installs Docker Engine (Moby) directly inside a WSL2 Debian distro â€
 
    ```bash
    cd ~
-   git clone https://github.com/wdion-arista/ceos-act-projects.git
+   git clone https://github.com/westley-dion/ceos-act-projects.git
    cd ceos-act-projects
    git submodule update --init labs/MandE
    ```
@@ -219,7 +219,7 @@ The most straightforward setup â€” Docker runs natively, no VM layer.
 3. **Clone and open**
 
    ```bash
-   git clone https://github.com/wdion-arista/ceos-act-projects.git
+   git clone https://github.com/westley-dion/ceos-act-projects.git
    cd ceos-act-projects
    git submodule update --init labs/MandE
    ```
@@ -322,8 +322,8 @@ The CI pipeline ([`.github/workflows/containers-base-publish.yml`](.github/workf
 
 | Image | Description |
 | --- | --- |
-| `ghcr.io/wdion-arista/ceos-act-projects/base` | Core tools (Ansible, ContainerLab, yq, gh) |
-| `ghcr.io/wdion-arista/ceos-act-projects/base-ai` | Core tools + Claude Code, Codex, Gemini CLI |
+| `ghcr.io/westley-dion/ceos-act-projects/base` | Core tools (Ansible, ContainerLab, yq, gh) |
+| `ghcr.io/westley-dion/ceos-act-projects/base-ai` | Core tools + Claude Code, Codex, Gemini CLI |
 
 Both are built for `linux/amd64` and `linux/arm64` across AVD version variants.
 
