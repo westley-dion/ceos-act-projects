@@ -13,9 +13,19 @@ ENV GH_USERNAME=$GH_USERNAME
 SHELL ["/bin/bash", "-c"]
 
 USER root
+ARG TARGETARCH
+# Debian 11 (bullseye) is end-of-life: its packages have been removed from
+# deb.debian.org, so point apt at archive.debian.org when the base image is bullseye.
+RUN if grep -q 'VERSION_CODENAME=bullseye' /etc/os-release; then \
+        find /etc/apt -name '*.list' -o -name '*.sources' | xargs -r sed -i \
+            -e 's#deb.debian.org/debian-security#archive.debian.org/debian-security#g' \
+            -e 's#security.debian.org/debian-security#archive.debian.org/debian-security#g' \
+            -e 's#deb.debian.org/debian#archive.debian.org/debian#g' \
+            -e '/bullseye-updates/d' ; \
+    fi
 RUN apt update \
     && apt autoremove -y \
-    && wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_arm64 -O /usr/bin/yq \
+    && wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${TARGETARCH:-amd64} -O /usr/bin/yq \
     && chmod +x /usr/bin/yq
 
 RUN apt install sshpass iputils-ping -y
