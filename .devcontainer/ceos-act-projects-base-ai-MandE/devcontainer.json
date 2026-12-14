@@ -1,9 +1,6 @@
 {
   "name": "CAP - MandE - AVD GH Containerlab-Docker-Outside-Docker (AI)",
-  // echo "YOUR_PAT_TOKEN" | sudo docker login ghcr.io -u YOUR_GITHUB_USERNAME --password-stdin
-  // "image": "ghcr.io/westley-dion/ceos-act-projects/base-ai:wdion_new_base",
-  "image": "ghcr.io/westley-dion/ceos-act-projects/base-ai:avd-v6.1.0-v1.1.4",
-  // "image": "ghcr.io/westley-dion/ceos-act-projects/base-ai:v1.1.2",
+  "image": "ghcr.io/westley-dion/ceos-act-projects/base-ai:avd-v6.1.0-v1.1.5",
   "workspaceFolder": "${localWorkspaceFolder}/labs/MandE",  
   "containerEnv": {
       "ARISTA_TOKEN": "${localEnv:ARTOKEN}",
@@ -31,13 +28,13 @@
     "--group-add=2020"
   ],
   "mounts": [
-    "source=/Users/${localEnv:USER}/.ssh,target=/home/avd/.ssh,type=bind",
+    "source=${localEnv:HOME}/.ssh,target=/home/avd/.ssh,type=bind",
     "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
     "type=bind,src=/run/docker/netns,dst=/run/docker/netns",
     "type=bind,src=/lib/modules,dst=/lib/modules",
     "source=${localEnv:HOME}/bin,target=/home/avd/bin,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/.ai-proxy-api-key,target=/home/avd/.ai-proxy-api-key,type=bind,readonly",
     "source=${localEnv:HOME}/.claude,target=/home/avd/.claude,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.claude.json,target=/home/avd/.claude.json,type=bind",
     // "source=claude-native,target=/home/avd/.local/share/claude,type=volume"
     "source=${localWorkspaceFolder}/.claude/skills,target=${localWorkspaceFolder}/labs/MandE/.claude/skills,type=bind,readonly",
     "source=${localEnv:HOME}/.gitconfig,target=/home/avd/.gitconfig,type=bind,readonly",
