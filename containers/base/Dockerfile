@@ -14,6 +14,12 @@ SHELL ["/bin/bash", "-c"]
 
 USER root
 ARG TARGETARCH
+# lab-base ships the docker-in-docker devcontainer feature, whose entrypoint
+# runs `pkill dockerd` when its inner daemon fails to start. With --pid=host
+# that kills the HOST dockerd. This image is docker-outside-of-docker only,
+# so replace the DinD entrypoint with a passthrough.
+RUN printf '#!/bin/sh\nexec "$@"\n' > /usr/local/share/docker-init.sh \
+    && chmod 755 /usr/local/share/docker-init.sh
 # Debian 11 (bullseye) is end-of-life: its packages have been removed from
 # deb.debian.org, so point apt at archive.debian.org when the base image is bullseye.
 RUN if grep -q 'VERSION_CODENAME=bullseye' /etc/os-release; then \
